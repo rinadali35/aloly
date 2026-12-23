@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Memories | New Year Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500;1,600&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #6e1017;
+      --deep: #39080d;
+      --gold: #d9b879;
+      --cream: #fff0d5;
+      --paper: #f8e9d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      background: #3d090e;
+      background-image: radial-gradient(ellipse at top, #7d1a22 0, #4a0b11 50%, #260509 100%);
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #fff7df;
+      opacity: .8;
+      animation: fall linear infinite;
+      text-shadow: 0 0 7px white;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 30px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gate { text-align: center; width: min(550px, 100%); }
+
+    .tree-wrap {
+      position: relative;
+      width: 100%;
+      margin: auto;
+      cursor: pointer;
+    }
+
+    .tree {
+      font-size: clamp(190px, 54vw, 300px);
+      line-height: 1;
+      animation: treeGlow 3s ease-in-out infinite;
+      user-select: none;
+      transition: transform .4s;
+    }
+
+    .tree-star {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 45px;
+      color: #ffe6a2;
+      text-shadow: 0 0 15px #ffe6a2;
+      animation: starPulse 1.8s infinite;
+    }
+
+    .tree-lights {
+      font-size: 25px;
+      margin-top: -25px;
+      letter-spacing: 12px;
+    }
+
+    .hint {
+      font-style: italic;
+      font-size: 20px;
+      color: #f5dcae;
+      margin: 20px 0;
+      text-shadow: 0 0 12px #f3d29a;
+    }
+
+    .password {
+      width: 210px;
+      max-width: 80%;
+      padding: 12px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 25px;
+      background: #fff8e9;
+      color: #571017;
+      text-align: center;
+      font: 20px 'Cormorant Garamond', serif;
+      letter-spacing: 3px;
+    }
+
+    .open {
+      display: block;
+      margin: 12px auto 0;
+      border: 1px solid var(--gold);
+      background: linear-gradient(#f4d9a5, #c99b56);
+      color: #571017;
+      border-radius: 30px;
+      padding: 11px 34px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .open:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 22px #160306;
+    }
+
+    .error { min-height: 24px; color: #ffc7b9; margin-top: 10px; }
+
+    .topbar {
+      max-width: 1000px;
+      margin: 0 auto 25px;
+      text-align: center;
+      padding: 20px 12px 0;
+    }
+
+    .topbar h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(44px, 9vw, 78px);
+      font-weight: 400;
+      color: #f2d5a1;
+      margin: 0;
+      text-shadow: 0 4px 12px #1d0306;
+    }
+
+    .topbar p { font-size: 22px; margin: 0; color: #e9c99a; }
+
+    .letter {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      background: var(--paper);
+      color: #6b2723;
+      padding: 34px 28px;
+      border: 9px double #b68a55;
+      box-shadow: 0 15px 35px #180306;
+      text-align: center;
+    }
+
+    .letter h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 45px;
+      margin: 0 0 12px;
+      color: #7e2026;
+      font-weight: 400;
+    }
+
+    .letter p { font-size: 20px; line-height: 1.6; margin: 10px 0; }
+    .santa { font-size: 58px; margin-top: 10px; }
+
+    .song { margin: 20px auto 45px; text-align: center; }
+    .song-title { font-size: 25px; font-style: italic; margin-bottom: 15px; }
+
+    .vinyl {
+      width: 160px;
+      height: 160px;
+      margin: auto;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #1d1717 0 4px, #2b2525 5px 7px);
+      border: 6px solid #181313;
+      box-shadow: 0 8px 20px #160306;
+      display: grid;
+      place-items: center;
+      animation: spin 5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl.playing { animation-play-state: running; }
+
+    .vinyl button {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #f3dfbd;
+      color: #7a2227;
+      font: italic 16px 'Cormorant Garamond', serif;
+      cursor: pointer;
+    }
+
+    .music-note { font-size: 15px; margin-top: 15px; color: #e9c99a; }
+
+    .gallery { max-width: 1000px; margin: auto; padding: 0 12px 50px; }
+
+    .gallery-title {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #f0d2a0;
+      margin: 15px 0 25px;
+    }
+
+    .months {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .month { text-align: center; min-width: 0; }
+
+    .month h3 {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 32px;
+      margin: 0 0 10px;
+      color: #e9c99a;
+    }
+
+    .frame {
+      aspect-ratio: 4 / 5;
+      padding: 12px;
+      background: var(--paper);
+      border: 2px solid #c7a06b;
+      box-shadow: 0 8px 22px #1a0306;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed #b68a55;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #d4b68d, #6b2428);
+    }
+
+    .caption { font-size: 18px; color: #f1d7ad; margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      color: #e6c48f;
+      font-family: 'Great Vibes', cursive;
+      font-size: 35px;
+    }
+
+    @keyframes treeGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px #d5b35c); }
+      50% { filter: drop-shadow(0 0 28px #f6d77b); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { scale: 1; }
+      50% { scale: 1.2; }
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes sparkle {
+      to { transform: translateY(-70px) scale(0); opacity: 0; }
+    }
+
+    @media (min-width: 700px) {
+      .months { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; }
+      .letter { padding: 45px; }
+    }
+
+    @media (max-width: 380px) {
+      .months { gap: 14px; }
+      .frame { padding: 8px; }
+      .month h3 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="snow" id="snow"></div>
+
+  <section class="screen" id="lock">
+    <div class="gate">
+      <div class="tree-wrap" id="treeScene" onclick="treeMagic()">
+        <div class="tree">🎄</div>
+        <div class="tree-star">✦</div>
+        <div class="tree-lights">✨ ✨ ✨</div>
+      </div>
+
+      <div class="hint">
+        ✨ Touch the Christmas tree to feel the magic ✨
+        <br>
+        Type the password to open your gift
+      </div>
+
+      <input
+        id="pass"
+        class="password"
+        type="password"
+        inputmode="numeric"
+        maxlength="12"
+        placeholder="Password"
+        aria-label="Password"
+      >
+
+      <button class="open" onclick="unlock()">Open</button>
+      <div class="error" id="error" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main id="content" class="hidden">
+    <header class="topbar">
+      <h1>Happy New Year ❤️</h1>
+      <p>A little gift filled with all our memories</p>
+    </header>
+
+    <section class="letter">
+      <h2>Happy New Year</h2>
+      <p>
+        Another year filled with all our little moments, our laughter,
+        our ups and downs, every memory we made together. Every picture
+        holds a story, a love, and a happy day by my side.
+      </p>
+      <p>
+        I hope we keep making memories, loving each other more, and
+        choosing each other every single year. No matter how many years
+        pass, I hope it's always you and me. ❤️
+      </p>
+      <div class="santa">🎅🏻🎄🎁</div>
+    </section>
+
+    <section class="song">
+      <div class="song-title">Play our song ❤️</div>
+
+      <div class="vinyl" id="vinyl">
+        <button id="playButton" type="button" onclick="toggleSong()">▶ Play</button>
+      </div>
+
+      <audio id="audio" loop preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+
+      <p class="music-note">Our favorite song 🎵</p>
+    </section>
+
+    <section class="gallery">
+      <h2 class="gallery-title">Our Year in Memories</h2>
+      <div class="months" id="months"></div>
+    </section>
+
+    <footer>To many more years together ✨</footer>
+  </main>
+
+  <script>
+    // غيّري كلمة السر من هنا
+    const PASSWORD = "2027";
+
+    function unlock() {
+      const input = document.getElementById("pass").value;
+      const error = document.getElementById("error");
+
+      if (input === PASSWORD) {
+        document.getElementById("lock").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+        window.scrollTo(0, 0);
+        error.textContent = "";
+      } else {
+        error.textContent = "Wrong password, try again ❤️";
+      }
+    }
+
+    document.getElementById("pass").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") unlock();
+    });
+
+    // تأثير الشجرة واللمعات
+    function treeMagic() {
+      const tree = document.querySelector(".tree");
+
+      tree.animate(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.12) rotate(2deg)" },
+          { transform: "scale(1)" }
+        ],
+        { duration: 650, easing: "ease-out" }
+      );
+
+      for (let i = 0; i < 18; i++) {
+        const spark = document.createElement("span");
+        spark.textContent = "✨";
+        spark.style.position = "fixed";
+        spark.style.left = Math.random() * 100 + "vw";
+        spark.style.top = Math.random() * 75 + "vh";
+        spark.style.fontSize = (14 + Math.random() * 24) + "px";
+        spark.style.pointerEvents = "none";
+        spark.style.zIndex = "20";
+        spark.style.animation = "sparkle 1.5s ease-out forwards";
+
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1500);
+      }
+    }
+
+    // تساقط الثلج
+    function createSnow() {
+      const snow = document.getElementById("snow");
+
+      for (let i = 0; i < 35; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (8 + Math.random() * 14) + "px";
+        flake.style.animationDuration = (5 + Math.random() * 9) + "s";
+        flake.style.animationDelay = (-Math.random() * 10) + "s";
+        snow.appendChild(flake);
+      }
+    }
+
+    createSnow();
+
+    // إنشاء صور الشهور تلقائيًا
+    const months = [
+      "January", "February", "March", "April",
+      "May", "June", "July", "August",
+      "September", "October", "November", "December"
+    ];
+
+    const gallery = document.getElementById("months");
+
+    months.forEach((month, index) => {
+      const number = String(index + 1).padStart(2, "0");
+
+      const card = document.createElement("article");
+      card.className = "month";
+
+      const title = document.createElement("h3");
+      title.textContent = month;
+
+      const frame = document.createElement("div");
+      frame.className = "frame";
+
+      const img = document.createElement("img");
+      img.src = `photos/${index + 1}.jpeg`;
+      img.alt = `Our ${month} memory`;
+
+      img.onerror = function () {
+        this.remove();
+
+        const placeholder = document.createElement("div");
+        placeholder.style.cssText =
+          "height:100%;display:grid;place-items:center;color:#6b2723;font-size:20px;";
+        placeholder.innerHTML =
+          `Add photo<br>${month}<br><small>photos/${number}.jpg</small>`;
+
+        frame.appendChild(placeholder);
+      };
+
+      const caption = document.createElement("div");
+      caption.className = "caption";
+      caption.textContent = "A memory to keep forever ♡";
+
+      frame.appendChild(img);
+      card.appendChild(title);
+      card.appendChild(frame);
+      card.appendChild(caption);
+      gallery.appendChild(card);
+    });
+
+    // تشغيل وإيقاف الأغنية
+    const audio = document.getElementById("audio");
+    const vinyl = document.getElementById("vinyl");
+    const playButton = document.getElementById("playButton");
+
+    async function toggleSong() {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          vinyl.classList.add("playing");
+          playButton.textContent = "❚❚ Pause";
+        } catch (error) {
+          alert("تأكدي من وجود ملف song.mp3 بجانب ملف index.html.");
+        }
+      } else {
+        audio.pause();
+        vinyl.classList.remove("playing");
+        playButton.textContent = "▶ Play";
+      }
+    }
+
+    audio.addEventListener("pause", function () {
+      vinyl.classList.remove("playing");
+      playButton.textContent = "▶ Play";
+    });
+
+    audio.addEventListener("play", function () {
+      vinyl.classList.add("playing");
+      playButton.textContent = "❚❚ Pause";
+    });
+  </script>
+</body>
+</html>
